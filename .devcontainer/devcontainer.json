@@ -1,0 +1,50 @@
+{
+  "name": "Task Manager Full Stack",
+  "image": "mcr.microsoft.com/devcontainers/java:17-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/node:18": {}
+  },
+  "forwardPorts": [8080, 5173, 5432, 8081],
+  "portsAttributes": {
+    "8080": {
+      "label": "Backend (Spring Boot)",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "Frontend (Vite React)",
+      "onAutoForward": "notify"
+    },
+    "8081": {
+      "label": "H2 Console",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.java",
+        "vscjava.extension-pack-for-java",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "ms-vscode.makefile-tools"
+      ],
+      "settings": {
+        "java.server.launchMode": "Standard",
+        "[java]": {
+          "editor.defaultFormatter": "redhat.java",
+          "editor.formatOnSave": true
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": true
+        },
+        "[json]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        }
+      }
+    }
+  },
+  "postCreateCommand": "echo '✅ Dev container initialized successfully!'",
+  "remoteUser": "vscode"
+}

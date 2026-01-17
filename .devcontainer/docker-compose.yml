@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  dev-environment:
+    image: mcr.microsoft.com/devcontainers/java:17-bullseye
+    
+    volumes:
+      - ..:/workspace:cached
+    
+    ports:
+      - "8080:8080"  # Spring Boot Backend
+      - "5173:5173"  # Vite React Frontend
+      - "8081:8081"  # H2 Console (optional)
+    
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xmx2048m
+      - NODE_ENV=development
+    
+    stdin_open: true
+    tty: true
+    
+    command: sleep infinity
